@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>79a94d50b41c439db16c8399685231f3</sys_id>
+    <sys_scope display_value="x_2054772_jay_we_1">1ee3a46a3b3403106f9ff9c643e45ae4</sys_scope>
+    <sys_update_name>sp_widget_79a94d50b41c439db16c8399685231f3</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function($scope, $location) {
+  var c = this;
+
+  c.form = {
+    first_name: '',
+    last_name: '',
+    email: '',
+    phone: ''
+  };
+  c.captchaChecked = false;
+  c.submitting = false;
+  c.errors = {};
+  c.errorMessage = '';
+
+  c.validate = function() {
+    c.errors = {};
+    if (!c.form.first_name) c.errors.first_name = 'First Name is required';
+    if (!c.form.last_name) c.errors.last_name = 'Last Name is required';
+    if (!c.form.email) c.errors.email = 'Email is required';
+    if (!c.form.phone) c.errors.phone = 'Phone is required';
+    if (!c.captchaChecked) c.errors.captcha = 'Please verify you are not a robot';
+    return Object.keys(c.errors).length === 0;
+  };
+
+  c.register = function() {
+    if (!c.validate()) return;
+
+    c.submitting = true;
+    c.errorMessage = '';
+    c.server.get({
+      action: 'register',
+      first_name: c.form.first_name,
+      last_name: c.form.last_name,
+      email: c.form.email,
+      phone: c.form.phone
+    }).then(function(r) {
+      c.submitting = false;
+      if (r.data.success) {
+        $location.search('id', 'jay_home_page');
+        $location.search('firstName', c.form.first_name);
+      } else {
+        c.errorMessage = r.data.message || 'Registration failed.';
+      }
+    }, function() {
+      c.submitting = false;
+      c.errorMessage = 'An error occurred.';
+    });
+  };
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sp-input {
+  height: $input-height-base;
+  border: 1px solid $border-tertiary;
+  border-radius: $border-radius-base;
+  padding: 0 12px;
+  font-size: $font-size-base;
+  color: $text-color;
+  background: $background-primary;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+  &:focus {
+    border-color: $brand-primary;
+    box-shadow: 0 0 0 3px rgba($brand-primary, 0.15);
+    outline: none;
+  }
+}
+.has-error .sp-input {
+  border-color: $brand-danger;
+}
+
+.sp-captcha-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid $border-tertiary;
+  border-radius: $border-radius-base;
+  padding: 12px 16px;
+  background: $background-secondary;
+  margin-bottom: 8px;
+}
+.sp-captcha-error {
+  border-color: $brand-danger;
+}
+.sp-captcha-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: $font-size-base;
+  color: $text-color;
+  margin: 0;
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+}
+.sp-captcha-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.sp-captcha-text {
+  font-size: 10px;
+  color: $text-muted;
+  font-weight: 500;
+}
+
+.sp-btn-primary {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: $border-radius-base;
+  font-size: $font-size-base;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  border: none;
+  background: $brand-primary;
+  color: $btn-primary-color;
+  &:hover:not(:disabled) {
+    background: $brand-primary-dark;
+    box-shadow: 0 2px 8px rgba($brand-primary, 0.3);
+    color: $btn-primary-color;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+.sp-btn-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+.sp-spin { animation: sp-spin 0.8s linear infinite; }
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description/>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>jay_reg_widget</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>Jay Registration Widget</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.message = '';
+  data.success = false;
+
+  if (input && input.action === 'register') {
+    try {
+      var gr = new GlideRecord('x_2054772_jay_we_1_registration');
+      gr.initialize();
+      gr.setValue('first_name', input.first_name || '');
+      gr.setValue('last_name', input.last_name || '');
+      gr.setValue('email', input.email || '');
+      gr.setValue('phone', input.phone || '');
+      var id = gr.insert();
+      data.success = !!id;
+      data.message = id ? 'Registration successful!' : 'Registration failed.';
+    } catch (e) {
+      gs.error('Jay Registration Widget error: ' + e.message);
+      data.message = 'An error occurred during registration.';
+      data.success = false;
+    }
+    return;
+  }
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="panel panel-default">
+  <div class="panel-heading text-center">
+    <h3 class="panel-title">User Registration</h3>
+  </div>
+  <div class="panel-body">
+    <div class="alert alert-danger" ng-if="c.errorMessage" role="alert">
+      <span class="glyphicon glyphicon-exclamation-sign"></span>
+      {{c.errorMessage}}
+    </div>
+
+    <div class="form-group" ng-class="{'has-error': c.errors.first_name}">
+      <label class="control-label" for="reg_first_name">First Name <span class="text-danger">*</span></label>
+      <input type="text" class="form-control sp-input" id="reg_first_name" ng-model="c.form.first_name" placeholder="Enter first name" />
+      <span class="help-block" ng-if="c.errors.first_name">{{c.errors.first_name}}</span>
+    </div>
+
+    <div class="form-group" ng-class="{'has-error': c.errors.last_name}">
+      <label class="control-label" for="reg_last_name">Last Name <span class="text-danger">*</span></label>
+      <input type="text" class="form-control sp-input" id="reg_last_name" ng-model="c.form.last_name" placeholder="Enter last name" />
+      <span class="help-block" ng-if="c.errors.last_name">{{c.errors.last_name}}</span>
+    </div>
+
+    <div class="form-group" ng-class="{'has-error': c.errors.email}">
+      <label class="control-label" for="reg_email">Email <span class="text-danger">*</span></label>
+      <input type="email" class="form-control sp-input" id="reg_email" ng-model="c.form.email" placeholder="Enter email" />
+      <span class="help-block" ng-if="c.errors.email">{{c.errors.email}}</span>
+    </div>
+
+    <div class="form-group" ng-class="{'has-error': c.errors.phone}">
+      <label class="control-label" for="reg_phone">Phone <span class="text-danger">*</span></label>
+      <input type="tel" class="form-control sp-input" id="reg_phone" ng-model="c.form.phone" placeholder="Enter phone number" />
+      <span class="help-block" ng-if="c.errors.phone">{{c.errors.phone}}</span>
+    </div>
+
+    <div class="sp-captcha-box" ng-class="{'sp-captcha-error': c.errors.captcha}">
+      <label class="sp-captcha-label">
+        <input type="checkbox" ng-model="c.captchaChecked" />
+        <span>I'm not a robot</span>
+      </label>
+      <div class="sp-captcha-logo">
+        <svg viewBox="0 0 64 64" width="28" height="28">
+          <path fill="#4285F4" d="M32 12a20 20 0 0 1 14.1 5.9l-5.6 5.6A12 12 0 0 0 32 20v-8z"/>
+          <path fill="#34A853" d="M52 32a20 20 0 0 1-5.9 14.1l-5.6-5.6A12 12 0 0 0 44 32h8z"/>
+          <path fill="#FBBC05" d="M32 52a20 20 0 0 1-14.1-5.9l5.6-5.6A12 12 0 0 0 32 44v8z"/>
+          <path fill="#EA4335" d="M12 32a20 20 0 0 1 5.9-14.1l5.6 5.6A12 12 0 0 0 20 32h-8z"/>
+        </svg>
+        <span class="sp-captcha-text">reCAPTCHA</span>
+      </div>
+    </div>
+    <span class="help-block text-danger" ng-if="c.errors.captcha">{{c.errors.captcha}}</span>
+
+    <div class="sp-btn-group">
+      <button type="button" class="btn btn-primary sp-btn-primary" ng-click="c.register()" ng-disabled="c.submitting">
+        <span class="glyphicon glyphicon-ok" ng-if="!c.submitting"></span>
+        <span class="glyphicon glyphicon-refresh" ng-class="{'sp-spin': c.submitting}" ng-if="c.submitting"></span>
+        {{c.submitting ? 'Registering...' : 'Register'}}
+      </button>
+    </div>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>

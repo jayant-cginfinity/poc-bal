@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
+  <sp_column action="INSERT_OR_UPDATE">
+    <sys_id>a5bd8fecd99642fd96e8fb407fece143</sys_id>
+    <sys_scope display_value="x_2054772_jay_we_1">1ee3a46a3b3403106f9ff9c643e45ae4</sys_scope>
+    <sys_update_name>sp_column_a5bd8fecd99642fd96e8fb407fece143</sys_update_name>
+    <class_name/>
+    <order>2</order>
+    <semantic_tag/>
+    <size>6</size>
+    <size_lg/>
+    <size_sm>12</size_sm>
+    <size_xs/>
+    <sp_row>5a4f31a6216e45c99cb4505c264e16d4</sp_row>
+  </sp_column>
+</record_update>

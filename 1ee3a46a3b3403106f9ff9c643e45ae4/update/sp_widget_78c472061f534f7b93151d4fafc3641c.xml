@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+  <sp_widget action="INSERT_OR_UPDATE">
+    <sys_id>78c472061f534f7b93151d4fafc3641c</sys_id>
+    <sys_scope display_value="x_2054772_jay_we_1">1ee3a46a3b3403106f9ff9c643e45ae4</sys_scope>
+    <sys_update_name>sp_widget_78c472061f534f7b93151d4fafc3641c</sys_update_name>
+    <category>custom</category>
+    <client_script><![CDATA[api.controller = function($location) {
+  var c = this;
+
+  var params = $location.search();
+  c.firstName = params.firstName || '';
+  c.welcomeMessage = c.firstName ? 'Welcome, ' + c.firstName + '!' : 'Welcome!';
+};
+]]></client_script>
+    <controller_as>c</controller_as>
+    <css><![CDATA[.sp-welcome-icon {
+  font-size: 48px;
+  color: $brand-primary;
+  margin-bottom: 16px;
+}
+.sp-welcome-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: $text-color;
+  margin: 0 0 8px;
+}
+]]></css>
+    <data_table>sp_instance</data_table>
+    <demo_data/>
+    <description/>
+    <docs/>
+    <field_list/>
+    <has_preview>false</has_preview>
+    <id>jay_home_widget</id>
+    <internal>false</internal>
+    <link>function link(scope, element, attrs, controller) {
+}</link>
+    <name>Jay Home Widget</name>
+    <option_schema/>
+    <public>false</public>
+    <roles/>
+    <script><![CDATA[(function() {
+  data.firstName = '';
+  data.welcomeMessage = 'Welcome!';
+})();
+]]></script>
+    <servicenow>false</servicenow>
+    <template><![CDATA[<div class="panel panel-default">
+  <div class="panel-body text-center">
+    <div class="sp-welcome-icon">
+      <span class="glyphicon glyphicon-home"></span>
+    </div>
+    <h1 class="sp-welcome-title">{{c.welcomeMessage}}</h1>
+    <p class="text-muted">Your registration was successful. Thank you for signing up!</p>
+  </div>
+</div>
+]]></template>
+  </sp_widget>
+</record_update>
