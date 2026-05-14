@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE">
+    <sys_id>399ab77d763a42d381d972fa2216b7e3</sys_id>
+    <sys_scope display_value="x_2054772_jay_we_1">1ee3a46a3b3403106f9ff9c643e45ae4</sys_scope>
+    <sys_update_name>sys_app_module_399ab77d763a42d381d972fa2216b7e3</sys_update_name>
+    <active>true</active>
+    <application>c27afff6d8854ac2a2ec20bd894f76b5</application>
+    <hint>View all registrations</hint>
+    <link_type>LIST</link_type>
+    <name>x_2054772_jay_we_1_registration</name>
+    <order>200</order>
+    <title>Registrations</title>
+  </sys_app_module>
+</record_update>

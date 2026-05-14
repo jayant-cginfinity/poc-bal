@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_application">
+  <sys_app_application action="INSERT_OR_UPDATE">
+    <sys_id>c27afff6d8854ac2a2ec20bd894f76b5</sys_id>
+    <sys_scope display_value="x_2054772_jay_we_1">1ee3a46a3b3403106f9ff9c643e45ae4</sys_scope>
+    <sys_update_name>sys_app_application_c27afff6d8854ac2a2ec20bd894f76b5</sys_update_name>
+    <active>true</active>
+    <category/>
+    <description>A web application portal with user registration and personalized home page</description>
+    <device_type>browser</device_type>
+    <hint>Web application portal with user registration</hint>
+    <name/>
+    <order>100</order>
+    <roles/>
+    <title>Jay Web App Portal</title>
+  </sys_app_application>
+</record_update>
