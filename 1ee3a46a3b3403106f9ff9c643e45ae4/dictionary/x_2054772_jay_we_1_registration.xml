@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="f21502c5810e4e44ba100a1c9abb0470" label="Registration" name="x_2054772_jay_we_1_registration" type="collection">
+        <element label="Email" mandatory="true" max_length="255" name="email" type="email"/>
+        <element label="Phone" max_length="20" name="phone" type="string"/>
+        <element label="First Name" mandatory="true" max_length="100" name="first_name" type="string"/>
+        <element label="Last Name" mandatory="true" max_length="100" name="last_name" type="string"/>
+    </element>
+</database>
